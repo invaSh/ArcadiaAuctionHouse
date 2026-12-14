@@ -46,4 +46,6 @@ The frontend must run on port 3000: the IdentityServer client `nextApp` has `htt
 
 ### Notes
 - Build output (`bin/`, `obj/`, `out/`), `.vs/`, `*.user`, `.env` files and the generated IdentityServer signing keys are git-ignored. Do not commit them.
+- If port 5432 is already in use, set `POSTGRES_PORT=5433` (or any free port) in `.env`. The services talk to Postgres over the Docker network, so this only changes the port exposed to your machine.
+- Image uploads need a real `CLOUDINARY_URL` in `.env`. Without it everything else still works, and `image-svc` logs a warning.
 - To reset all data: `docker compose down -v`.

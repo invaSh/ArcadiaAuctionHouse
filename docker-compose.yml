@@ -1,12 +1,17 @@
 services:
     postgres:
-        image: postgres
+        image: postgres:17
         environment: 
             - POSTGRES_PASSWORD=123456
         ports:
-            - 5432:5432
+            - "${POSTGRES_PORT:-5432}:5432"
         volumes:
             - pgdata:/var/lib/postgresql/data
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U postgres"]
+            interval: 3s
+            timeout: 3s
+            retries: 20
     mongodb: 
         image: mongo
         environment:
@@ -17,11 +22,21 @@ services:
             - 27017:27017
         volumes: 
             - mongodata:/data/db 
+        healthcheck:
+            test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\")' -u root -p mongopw --authenticationDatabase admin"]
+            interval: 5s
+            timeout: 5s
+            retries: 20
     rabbitmq: 
         image: rabbitmq:3-management-alpine
         ports:
             - 5672:5672
             - 15672:15672
+        healthcheck:
+            test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+            interval: 5s
+            timeout: 5s
+            retries: 20
     auction-svc:
         image: invash/auction-svc:latest
         build: 
@@ -36,8 +51,10 @@ services:
         ports:
             - 5001:80
         depends_on:
-            - postgres
-            - rabbitmq
+            postgres:
+                condition: service_healthy
+            rabbitmq:
+                condition: service_healthy
     search-svc:
         image: invash/search-svc:latest
         build: 
@@ -51,8 +68,10 @@ services:
         ports:
             - 7002:80
         depends_on:
-            - mongodb
-            - rabbitmq
+            mongodb:
+                condition: service_healthy
+            rabbitmq:
+                condition: service_healthy
     identity-svc:
         image: invash/identity-svc:latest
         build: 
@@ -65,7 +84,8 @@ services:
         ports:
             - 5000:80
         depends_on:
-            - postgres   
+            postgres:
+                condition: service_healthy
     gateway-svc:
         image: invash/gateway-svc:latest
         build: 
@@ -90,8 +110,10 @@ services:
         ports:
             - 7003:80
         depends_on:
-            - mongodb
-            - rabbitmq
+            mongodb:
+                condition: service_healthy
+            rabbitmq:
+                condition: service_healthy
     notify-svc:
         image: invash/notify-svc:latest
         build: 
@@ -105,8 +127,10 @@ services:
         ports:
             - 7004:80
         depends_on:
-            - postgres
-            - rabbitmq
+            postgres:
+                condition: service_healthy
+            rabbitmq:
+                condition: service_healthy
     story-svc:
         image: invash/story-svc:latest
         build: 
@@ -120,7 +144,8 @@ services:
         ports:
             - 7006:80
         depends_on:
-            - postgres
+            postgres:
+                condition: service_healthy
     image-svc:
         image: invash/image-svc:latest
         build: 
@@ -135,8 +160,10 @@ services:
         ports:
             - 7005:80
         depends_on:
-            - mongodb
-            - rabbitmq
+            mongodb:
+                condition: service_healthy
+            rabbitmq:
+                condition: service_healthy
         env_file:
             - path: .env
               required: false

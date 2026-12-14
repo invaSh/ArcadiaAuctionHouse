@@ -45,4 +45,10 @@ app.MapControllers();
 
 app.MapHub<NotificationHub>("/notifications");
 
+// Apply pending EF migrations (creates the database on first run)
+using (var scope = app.Services.CreateScope())
+{
+    scope.ServiceProvider.GetRequiredService<NotifyDbContext>().Database.Migrate();
+}
+
 app.Run();

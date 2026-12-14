@@ -20,7 +20,9 @@ export async function getAllAuctions() {
 }
 
 export async function getUpcomingAuctions() {
-  return await fetchWrapper.get("auctions/upcoming");
+  const result = await fetchWrapper.get("auctions/upcoming");
+  // The API answers 404 when there are none; callers expect an array.
+  return Array.isArray(result) ? result : [];
 }
 
 export async function updateBanner(id, auctionId) {

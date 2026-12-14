@@ -29,5 +29,11 @@ app.UseAuthorization();
 app.UseHttpsRedirection();
 app.MapControllers();
 
+// Apply pending EF migrations (creates the database on first run)
+using (var scope = app.Services.CreateScope())
+{
+    scope.ServiceProvider.GetRequiredService<StoryDbContext>().Database.Migrate();
+}
+
 app.Run();
 

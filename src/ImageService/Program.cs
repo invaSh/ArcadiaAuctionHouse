@@ -11,9 +11,14 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 //=================================
 
 DotEnv.Load(options: new DotEnvOptions(probeForEnv: true));
-Console.WriteLine($"Cloudinary URL: {Environment.GetEnvironmentVariable("CLOUDINARY_URL")}");
-Cloudinary cloudinary = new Cloudinary(Environment.GetEnvironmentVariable("CLOUDINARY_URL"));
-Console.WriteLine($"Debug: Cloudinary URL - '{cloudinary}'");
+var cloudinaryUrl = Environment.GetEnvironmentVariable("CLOUDINARY_URL");
+if (string.IsNullOrWhiteSpace(cloudinaryUrl))
+{
+    // Lets the service start without credentials; image uploads will fail until CLOUDINARY_URL is set.
+    Console.WriteLine("WARNING: CLOUDINARY_URL is not set. Image uploads will not work.");
+    cloudinaryUrl = "cloudinary://key:secret@unconfigured";
+}
+Cloudinary cloudinary = new Cloudinary(cloudinaryUrl);
 cloudinary.Api.Secure = true;
 
 
