@@ -36,4 +36,6 @@ const Select = React.forwardRef(({ onChange, value, bid }, ref) => {
   );
 });
 
+Select.displayName = "Select";
+
 export default Select;

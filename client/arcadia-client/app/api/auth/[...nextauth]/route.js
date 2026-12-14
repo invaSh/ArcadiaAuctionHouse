@@ -10,7 +10,7 @@ export const authOptions = {
       id: "id-server",
       clientId: "nextApp",
       clientSecret: "secret",
-      issuer: "http://localhost:5000",
+      issuer: process.env.IDENTITY_URL ?? "http://localhost:5000",
       authorization: { params: { scope: "openid profile email roles auctionApp" } },
       idToken: true,
     }),

@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+**/out/
+**/.vs/
+**/*.user
+**/node_modules/
+**/.next/
+**/.env
+**/.env.*
+.git/
+.gitignore
+client/
+docker-compose*.yml
+*.md

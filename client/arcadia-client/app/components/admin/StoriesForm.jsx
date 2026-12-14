@@ -3,13 +3,19 @@ import dynamic from "next/dynamic";
 
 import "froala-editor/css/froala_editor.pkgd.min.css";
 import "froala-editor/css/froala_style.min.css";
-import "froala-editor/js/plugins/image.min.js";
-import "froala-editor/js/plugins/file.min.js";
-import "froala-editor/js/plugins/video.min.js";
 
-const FroalaEditor = dynamic(() => import("react-froala-wysiwyg"), {
-  ssr: false,
-});
+// Froala touches the DOM at import time, so the editor and its plugins must
+// only load in the browser (never during server-side prerender).
+const FroalaEditor = dynamic(
+  async () => {
+    const editor = await import("react-froala-wysiwyg");
+    await import("froala-editor/js/plugins/image.min.js");
+    await import("froala-editor/js/plugins/file.min.js");
+    await import("froala-editor/js/plugins/video.min.js");
+    return editor;
+  },
+  { ssr: false }
+);
 const Form = ({ title, values, onChange, onSubmit }) => {
   return (
     <div className="flex items-center justify-center mx-auto px-4 w-full">

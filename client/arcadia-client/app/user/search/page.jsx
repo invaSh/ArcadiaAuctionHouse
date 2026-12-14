@@ -49,7 +49,7 @@ function Search() {
         <div className="flex flex-wrap gap-3">
           {results.items.length > 0 ? (
             results.items.map((item, index) => (
-              <AuctionItemCard index={index} item={item} />
+              <AuctionItemCard key={item.id ?? index} index={index} item={item} />
             ))
           ) : (
             <p>No items found.</p>

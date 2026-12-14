@@ -12,7 +12,7 @@ function Notifications() {
 
   useEffect(() => {
     const connection = new signalR.HubConnectionBuilder()
-      .withUrl('http://localhost:6001/notifications')
+      .withUrl(`${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:6001/'}notifications`)
       .configureLogging(signalR.LogLevel.Information)
       .build();
 

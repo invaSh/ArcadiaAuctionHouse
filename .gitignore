@@ -1,1 +1,36 @@
+# Secrets / local environment
 .env
+.env.*
+!.env.example
+
+# .NET build output
+[Bb]in/
+[Oo]bj/
+out/
+publish/
+*.pubxml.user
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userprefs
+
+# Generated at runtime (Duende IdentityServer signing keys)
+src/IdentityService/keys/
+tempkey.jwk
+tempkey.rsa
+
+# Node / Next.js
+node_modules/
+.next/
+next-env.d.ts
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -9,7 +9,7 @@ export default function Register() {
     const router = useRouter();
 
     const handleRegister = () => {
-      router.push("http://localhost:5000/Account/Register");
+      router.push(`${process.env.NEXT_PUBLIC_IDENTITY_URL ?? "http://localhost:5000"}/Account/Register`);
     };
 
   return (
